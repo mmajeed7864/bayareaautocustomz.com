@@ -895,6 +895,16 @@ canvas#headliner {
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
 }
 
+/* "Dual color": the dot is split between the two picked colors (app.js sets them) */
+.swatch--dual::before {
+  background: linear-gradient(90deg, var(--sw-a, #c08bff) 50%, var(--sw-b, #f6fbff) 50%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+.field__label--sub {
+  margin-top: 0.85rem;
+}
+
 .swatch.is-active {
   border-color: rgba(255, 221, 138, 0.7);
   background: rgba(215, 168, 79, 0.16);

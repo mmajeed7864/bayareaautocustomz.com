@@ -66,8 +66,8 @@ accessible lightbox (prev/next, Esc, focus trap, focus restore) built in
   fiber count looks on a blank black headliner, in three layout patterns
   (night sky / galaxy swirl / halo edge).
 - **Design your own:** place stars one by one, paint trails, erase, and build a
-  custom pattern. Choose purple / ice-white / blue / RGB-mix (purple — Sergio's
-  signature look — is the default), star size, twinkle speed, and shooting stars.
+  custom pattern. Choose RGB mix (the default) or a two-color dual-motor look —
+  no single colors, every kit is multi-color (Sergio, 2026-12-03) — star size, twinkle speed, and shooting stars.
 - **Save preview PNG** and **Use this design for my quote** (prefills booking).
 
 ## See it in motion (`#motion`)
