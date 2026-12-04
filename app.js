@@ -2,7 +2,7 @@
    Bay Area Auto Customz — interactive site logic
    - Starlight designer: preview kit sizes (300–4,400 fibers) on a real
      headliner shape in three layout patterns AND plot your own stars, in
-     purple / white / blue / RGB, with shooting stars.
+     an RGB mix or a two-color (dual motor) look, with shooting stars.
    - Shop-video reel switcher, gallery lightbox, Formspree quote capture with
      direct text/call/DM fallbacks, DIY-kit + service shortcuts, and an assistant
      that remembers your vehicle and can prefill the quote form.
@@ -25,13 +25,14 @@
   };
 
   // Sergio's real kit sizes — 300-star minimum, up to 4,400.
-  const KIT_SIZES = [300, 400, 500, 650, 850, 1100, 1500, 2200, 2500, 3300, 3500, 4400];
+  const KIT_SIZES = [300, 400, 500, 650, 750, 860, 1100, 1500, 2200, 2500, 3300, 3500, 4400];
 
   // Sergio's "starting at" install pricing (materials + hidden wiring install).
-  // Standard vehicles and Teslas/EVs are priced separately, with the same
+  // Gas vehicles and electric/hybrid vehicles are priced separately (Sergio's
+  // 2026-12-03 list covers 300–1,100; the larger tiers are unchanged), with the same
   // customer-facing kit tiers across the configurator and pricing table.
-  const PRICE_STD = { 300: 450, 400: 500, 500: 650, 650: 750, 850: 950, 1100: 1300, 1500: 1650, 2200: 2600, 2500: 3000, 3300: 3500, 3500: 3800, 4400: 4800 };
-  const PRICE_EV = { 300: 600, 400: 700, 500: 800, 650: 950, 850: 1300, 1100: 1500, 1500: 2000, 2200: 2800, 2500: 3500, 3300: 4200, 3500: 4500, 4400: 5600 };
+  const PRICE_STD = { 300: 450, 400: 500, 500: 650, 650: 750, 750: 850, 860: 950, 1100: 1300, 1500: 1650, 2200: 2600, 2500: 3000, 3300: 3500, 3500: 3800, 4400: 4800 };
+  const PRICE_EV = { 300: 600, 400: 700, 500: 800, 650: 950, 750: 1100, 860: 1300, 1100: 1500, 1500: 2000, 2200: 2800, 2500: 3500, 3300: 4200, 3500: 4500, 4400: 5600 };
   function priceFor(n, ev) {
     const table = ev ? PRICE_EV : PRICE_STD;
     const keys = Object.keys(table).map(Number);
@@ -39,11 +40,19 @@
     return table[k];
   }
   const fmt = (n) => n.toLocaleString("en-US");
-  const COLORS = {
-    purple: "#c08bff",
-    white: "#f6fbff",
-    blue: "#7bdcff",
+  // Every kit is multi-color, so the designer offers no single-color choice
+  // (Sergio, 2026-12-03): "RGB mix", or "Dual color" — two colors at once, the
+  // dual starlight motor add-on. These are the colors a dual pair is picked from.
+  const DUAL_COLORS = {
+    purple: { hex: "#c08bff", label: "purple" },
+    white: { hex: "#f6fbff", label: "ice white" },
+    blue: { hex: "#7bdcff", label: "blue" },
+    red: { hex: "#ff5b6e", label: "red" },
+    green: { hex: "#5bff9e", label: "green" },
+    gold: { hex: "#ffd36a", label: "gold" },
+    pink: { hex: "#ff8fd0", label: "pink" },
   };
+  const DUAL_MOTOR_PRICE = 250; // "Dual starlight motor" add-on
   // A small palette for "RGB mix" — fiber-optic style multi-color stars.
   const RGB_PALETTE = ["#ff5b6e", "#ffd36a", "#5bff9e", "#5bd0ff", "#c08bff", "#ff9d5b", "#f6fbff"];
 
@@ -279,7 +288,8 @@
       tool: "star", // "star" | "paint" | "erase"
       pattern: "scatter", // "scatter" | "galaxy" | "edge"
       lastKitCount: 0,
-      color: "purple",
+      color: "rgb", // "rgb" | "dual"
+      dual: ["purple", "white"], // the two DUAL_COLORS keys shown in "dual" mode
       sizeStep: Number(els.size ? els.size.value : 2),
       twinkle: Number(els.twinkle ? els.twinkle.value : 55),
       sizeScale: 1, // shrinks stars as density rises so they read as pinpoints
@@ -316,8 +326,12 @@
     }
 
     function resolveColor() {
-      if (state.color === "rgb") return RGB_PALETTE[Math.floor(random(0, RGB_PALETTE.length))];
-      return COLORS[state.color] || COLORS.purple;
+      if (state.color === "dual") return DUAL_COLORS[state.dual[Math.random() < 0.5 ? 0 : 1]].hex;
+      return RGB_PALETTE[Math.floor(random(0, RGB_PALETTE.length))];
+    }
+    function colorLabel() {
+      if (state.color !== "dual") return "RGB mix color";
+      return `dual color (${DUAL_COLORS[state.dual[0]].label} + ${DUAL_COLORS[state.dual[1]].label})`;
     }
 
     function pointFromEvent(ev) {
@@ -555,7 +569,8 @@
           els.price.hidden = true;
         } else {
           const ev = state.vehicle === "ev";
-          els.price.textContent = `Starting at $${fmt(priceFor(closestKit(n), ev))} installed · ${ev ? "Tesla / EV" : "standard vehicle"}`;
+          const dual = state.color === "dual" ? ` · dual starlight motor +$${DUAL_MOTOR_PRICE}` : "";
+          els.price.textContent = `Starting at $${fmt(priceFor(closestKit(n), ev))} installed · ${ev ? "electric / hybrid" : "gas vehicle"}${dual}`;
           els.price.hidden = false;
         }
       }
@@ -987,7 +1002,7 @@
       });
     });
 
-    // Standard vs Tesla/EV pricing toggle — reprices the estimate without
+    // Gas vs electric/hybrid pricing toggle — reprices the estimate without
     // touching the star field.
     $$("[data-vehicle]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1023,20 +1038,50 @@
       });
     });
 
+    // Recolor existing stars — and shooting-star trails — to the current choice,
+    // and keep the dual-color pickers + the "Dual color" swatch in step with it.
+    const dualTools = $("[data-dual-tools]");
+    const dualSwatch = $(".swatch--dual");
+    function applyColor() {
+      $$("[data-color]").forEach((b) => b.classList.toggle("is-active", b.dataset.color === state.color));
+      if (dualTools) dualTools.hidden = state.color !== "dual";
+      [["a", 0], ["b", 1]].forEach(([side, i]) => {
+        $$(`[data-dual-${side}]`).forEach((b) => {
+          const on = b.getAttribute(`data-dual-${side}`) === state.dual[i];
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+      if (dualSwatch) {
+        dualSwatch.style.setProperty("--sw-a", DUAL_COLORS[state.dual[0]].hex);
+        dualSwatch.style.setProperty("--sw-b", DUAL_COLORS[state.dual[1]].hex);
+      }
+      state.stars.forEach((s) => {
+        s.color = resolveColor();
+      });
+      state.trails.forEach((tr) => {
+        tr.color = state.color === "rgb" ? "#f6fbff" : resolveColor();
+      });
+      fieldDirty = true;
+      update(); // the estimate line carries the dual-motor add-on
+    }
+    [["a", 0], ["b", 1]].forEach(([side, i]) => {
+      $$(`[data-dual-${side}]`).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pick = btn.getAttribute(`data-dual-${side}`);
+          if (!DUAL_COLORS[pick]) return;
+          // two different colors, always: picking the other side's color swaps them
+          if (pick === state.dual[1 - i]) state.dual[1 - i] = state.dual[i];
+          state.dual[i] = pick;
+          applyColor();
+        });
+      });
+    });
+
     $$("[data-color]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        $$("[data-color]").forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        state.color = btn.dataset.color;
-        // recolor existing stars — and shooting-star trails — to match
-        state.stars.forEach((s) => {
-          s.color = resolveColor();
-        });
-        state.trails.forEach((tr) => {
-          tr.color = state.color === "rgb" ? "#f6fbff" : resolveColor();
-        });
-        fieldDirty = true;
-        requestRender();
+        state.color = btn.dataset.color === "dual" ? "dual" : "rgb";
+        applyColor();
       });
     });
 
@@ -1145,10 +1190,13 @@
     if (randomBtn) {
       randomBtn.addEventListener("click", () => {
         const patterns = ["scatter", "galaxy", "edge"];
-        const colors = ["purple", "white", "blue", "rgb"];
         const pick = (arr) => arr[Math.floor(random(0, arr.length))];
-        state.color = pick(colors);
-        $$("[data-color]").forEach((b) => b.classList.toggle("is-active", b.dataset.color === state.color));
+        state.color = pick(["rgb", "dual"]);
+        if (state.color === "dual") {
+          const first = pick(Object.keys(DUAL_COLORS));
+          state.dual = [first, pick(Object.keys(DUAL_COLORS).filter((k) => k !== first))];
+        }
+        applyColor();
         state.pattern = pick(patterns);
         $$("[data-pattern]").forEach((b) => b.classList.toggle("is-active", b.dataset.pattern === state.pattern));
         const n = pick(KIT_SIZES);
@@ -1169,6 +1217,7 @@
           stars: n,
           kit: n ? closestKit(n) : null,
           color: state.color,
+          colorLabel: colorLabel(),
           shooting: state.trails.length > 0,
           roof: state.roof,
           roofLabel: ROOF_LABELS[state.roof] || ROOF_LABELS.regular,
@@ -1851,7 +1900,7 @@
     pricing:
       `Installed work is priced separately by vehicle and build. Take-home starlight kits are $100–$350 for 300–1,100 stars. Take-home ambient kits are Basic $150 + shipping, Premium $250 + shipping, and Premium Plus $350. The shooting-star take-home add-on is still ask-for-pricing. Call or text ${BUSINESS.phone} for availability.`,
     starlight:
-      "Starlight headliners are our specialty — individual fiber-optic stars in purple, ice white, blue, or an RGB mix, with custom density and patterns. Kits start at 300 stars and go up to 4,400. Use the designer above to preview a size on a real headliner shape, or plot your own constellation, then hit \"Use this design for my quote.\"",
+      "Starlight headliners are our specialty — individual fiber-optic stars with custom density and patterns. Every kit is multi-color with remote and app control, and the dual starlight motor upgrade shows two colors at once. Kits start at 300 stars and go up to 4,400. Use the designer above to preview a size on a real headliner shape, or plot your own constellation, then hit \"Use this design for my quote.\"",
     shooting:
       "Shooting stars add animated meteor streaks across the headliner for that high-end look. Toggle \"Add shooting stars\" in the designer to see it, and we'll quote it as an add-on to your starlight install.",
     interior:
@@ -1881,7 +1930,7 @@
       return `We're rated ${score.trim()} stars on Google across ${count.trim()} reviews — see the Reviews section, and there's a link to read them all on Google.`;
     },
     visualizer:
-      "Scroll up to the designer: pick a kit size (300–4,400 stars) to preview the density on a real headliner shape, switch to \"Design your own\" to place stars one by one, pick a color, add shooting stars, then save the preview PNG and have it ready to send when you text or DM us.",
+      "Scroll up to the designer: pick a kit size (300–4,400 stars) to preview the density on a real headliner shape, switch to \"Design your own\" to place stars one by one, choose RGB mix or dual color, add shooting stars, then save the preview PNG and have it ready to send when you text or DM us.",
     default:
       `Happy to help. For the most accurate answer, tell me your vehicle and the look you want, or call/text ${BUSINESS.phone}. You can also try the starlight designer above to preview your headliner.`,
   };
@@ -2094,9 +2143,8 @@
         });
         return;
       }
-      const colorLabel = s.color === "rgb" ? "RGB mix" : s.color;
       const det =
-        `My starlight design: ${fmt(s.stars)} stars (~${fmt(s.kit)}-star kit), ${colorLabel} color, ${s.roofLabel}` +
+        `My starlight design: ${fmt(s.stars)} stars (~${fmt(s.kit)}-star kit), ${s.colorLabel}, ${s.roofLabel}` +
         (s.shooting ? ", with shooting stars." : ".") +
         " I can text or DM the saved preview PNG.";
       prefillBooking({

@@ -205,8 +205,8 @@
                     data-title="Full-cabin transformation"
                     data-copy="Ice-white stars · clean hidden wiring · OEM-style finish"
                     data-position="center"
-                    data-showcase-color="white"
-                  data-showcase-kit="850"
+                    data-showcase-color="rgb"
+                  data-showcase-kit="860"
                   ><i class="hero-showcase__dot hero-showcase__dot--white" aria-hidden="true"></i>Signature</button>
                   <button
                     class="hero-showcase__option"
@@ -219,8 +219,8 @@
                     data-title="Purple night-sky finish"
                     data-copy="Rich violet fibers · adjustable twinkle · tailored star density"
                     data-position="center 35%"
-                    data-showcase-color="purple"
-                  data-showcase-kit="850"
+                    data-showcase-color="rgb"
+                  data-showcase-kit="860"
                   ><i class="hero-showcase__dot hero-showcase__dot--purple" aria-hidden="true"></i>Violet</button>
                   <button
                     class="hero-showcase__option"
@@ -233,8 +233,8 @@
                     data-title="Cool blue constellation"
                     data-copy="Crisp blue fibers · custom placement · app-controlled intensity"
                     data-position="center 32%"
-                    data-showcase-color="blue"
-                  data-showcase-kit="850"
+                    data-showcase-color="rgb"
+                  data-showcase-kit="860"
                   ><i class="hero-showcase__dot hero-showcase__dot--blue" aria-hidden="true"></i>Ice blue</button>
                   <button
                     class="hero-showcase__option"
@@ -248,14 +248,14 @@
                     data-copy="Multi-color fibers · synchronized ambient trim · app-controlled scenes"
                     data-position="center 28%"
                     data-showcase-color="rgb"
-                    data-showcase-kit="850"
+                    data-showcase-kit="860"
                   ><i class="hero-showcase__dot hero-showcase__dot--rgb" aria-hidden="true"></i>RGB</button>
                 </div>
               </div>
 
               <button class="hero-showcase__start" type="button" data-showcase-start>
-                <span>Start with this finish</span>
-                <strong>Load an 850-star preview <span aria-hidden="true">→</span></strong>
+                <span>Try it in the design studio</span>
+                <strong>Load an 860-star preview <span aria-hidden="true">→</span></strong>
               </button>
             </article>
           </div>
@@ -268,7 +268,7 @@
             <h2>See your headliner before we build it.</h2>
             <p>
               Start with a blank headliner shaped like the real thing. Tap a kit size to see exactly
-              how a 300, 850, or 2,500-star install looks — with a starting price — or switch to design
+              how a 300, 860, or 2,500-star install looks — with a starting price — or switch to design
               mode and plot stars one by one to map your own constellation. Save the preview PNG and
               have it ready to send when you text or DM us for your quote.
             </p>
@@ -320,7 +320,8 @@
                   <button class="chip" type="button" data-kit-count="400">400</button>
                   <button class="chip" type="button" data-kit-count="500">500</button>
                   <button class="chip" type="button" data-kit-count="650">650</button>
-                  <button class="chip" type="button" data-kit-count="850">850</button>
+                  <button class="chip" type="button" data-kit-count="750">750</button>
+                  <button class="chip" type="button" data-kit-count="860">860</button>
                   <button class="chip" type="button" data-kit-count="1100">1,100</button>
                   <button class="chip" type="button" data-kit-count="1500">1,500</button>
                   <button class="chip" type="button" data-kit-count="2200">2,200</button>
@@ -330,7 +331,7 @@
                   <button class="chip" type="button" data-kit-count="4400">4,400</button>
                 </div>
                 <p class="field__note">
-                  Recommended: coupes 300&ndash;500&#9733; &middot; sedans 650&ndash;850&#9733; &middot; SUVs/trucks 850&#9733;+.
+                  Recommended: coupes 300&ndash;500&#9733; &middot; sedans 650&ndash;750&#9733; &middot; SUVs/trucks 860&#9733;+.
                   Twinkle effect is included on 500&#9733; and up.
                 </p>
               </div>
@@ -338,8 +339,8 @@
               <div class="field">
                 <span class="field__label">Pricing for</span>
                 <div class="chips" role="group" aria-label="Vehicle type for pricing">
-                  <button class="chip is-active" type="button" data-vehicle="std" aria-pressed="true">Standard vehicle</button>
-                  <button class="chip" type="button" data-vehicle="ev" aria-pressed="false">Tesla / EV</button>
+                  <button class="chip is-active" type="button" data-vehicle="std" aria-pressed="true">Gas vehicle</button>
+                  <button class="chip" type="button" data-vehicle="ev" aria-pressed="false">Electric / hybrid</button>
                 </div>
               </div>
 
@@ -364,10 +365,35 @@
               <div class="field">
                 <span class="field__label">Star color</span>
                 <div class="chips chips--swatches" role="group" aria-label="Star color">
-                  <button class="swatch is-active" type="button" data-color="purple" style="--sw: #c08bff">Purple</button>
-                  <button class="swatch" type="button" data-color="white" style="--sw: #f6fbff">Ice white</button>
-                  <button class="swatch" type="button" data-color="blue" style="--sw: #7bdcff">Blue</button>
-                  <button class="swatch swatch--rgb" type="button" data-color="rgb">RGB mix</button>
+                  <button class="swatch swatch--rgb is-active" type="button" data-color="rgb">RGB mix</button>
+                  <button class="swatch swatch--dual" type="button" data-color="dual">Dual color</button>
+                </div>
+                <p class="field__note">
+                  Every kit is multi-color &mdash; you change colors and modes from the remote or app.
+                  Dual color shows two colors at once with the dual starlight motor upgrade (+$250).
+                </p>
+              </div>
+
+              <div class="field" data-dual-tools hidden>
+                <span class="field__label">Dual color &mdash; first color</span>
+                <div class="chips chips--swatches" role="group" aria-label="First dual color">
+                  <button class="swatch is-active" type="button" data-dual-a="purple" aria-pressed="true" style="--sw: #c08bff">Purple</button>
+                  <button class="swatch" type="button" data-dual-a="white" aria-pressed="false" style="--sw: #f6fbff">Ice white</button>
+                  <button class="swatch" type="button" data-dual-a="blue" aria-pressed="false" style="--sw: #7bdcff">Blue</button>
+                  <button class="swatch" type="button" data-dual-a="red" aria-pressed="false" style="--sw: #ff5b6e">Red</button>
+                  <button class="swatch" type="button" data-dual-a="green" aria-pressed="false" style="--sw: #5bff9e">Green</button>
+                  <button class="swatch" type="button" data-dual-a="gold" aria-pressed="false" style="--sw: #ffd36a">Gold</button>
+                  <button class="swatch" type="button" data-dual-a="pink" aria-pressed="false" style="--sw: #ff8fd0">Pink</button>
+                </div>
+                <span class="field__label field__label--sub">Second color</span>
+                <div class="chips chips--swatches" role="group" aria-label="Second dual color">
+                  <button class="swatch" type="button" data-dual-b="purple" aria-pressed="false" style="--sw: #c08bff">Purple</button>
+                  <button class="swatch is-active" type="button" data-dual-b="white" aria-pressed="true" style="--sw: #f6fbff">Ice white</button>
+                  <button class="swatch" type="button" data-dual-b="blue" aria-pressed="false" style="--sw: #7bdcff">Blue</button>
+                  <button class="swatch" type="button" data-dual-b="red" aria-pressed="false" style="--sw: #ff5b6e">Red</button>
+                  <button class="swatch" type="button" data-dual-b="green" aria-pressed="false" style="--sw: #5bff9e">Green</button>
+                  <button class="swatch" type="button" data-dual-b="gold" aria-pressed="false" style="--sw: #ffd36a">Gold</button>
+                  <button class="swatch" type="button" data-dual-b="pink" aria-pressed="false" style="--sw: #ff8fd0">Pink</button>
                 </div>
               </div>
 
@@ -858,13 +884,13 @@
               <span class="service__no">02</span>
               <h3><button class="service__btn" type="button">Shooting stars</button></h3>
               <p>Animated meteor streaks across the headliner for that high-end effect.</p>
-              <strong>From $200</strong>
+              <strong>From $300</strong>
             </article>
             <article class="service" data-service="interior">
               <span class="service__no">03</span>
               <h3>Interior lighting</h3>
               <p>Door, dash, footwell, and cabin ambient lighting with RGB control.</p>
-              <strong>From $650</strong>
+              <strong>From $750</strong>
             </article>
             <article class="service" data-service="exterior">
               <span class="service__no">04</span>
@@ -901,7 +927,7 @@
             <p>
               Every price below is a starting point &mdash; materials plus professional, fully hidden
               wiring installation are included. Your final quote depends on your exact vehicle and roof.
-              Teslas &amp; EVs are priced separately.
+              Electric &amp; hybrid vehicles (Teslas included) are priced separately.
             </p>
           </div>
 
@@ -913,13 +939,14 @@
               </div>
               <div class="price-cols">
                 <div class="price-col">
-                  <h4>Standard vehicles</h4>
+                  <h4>Gas vehicles</h4>
                   <ul class="price-list">
                     <li><span>300&#9733;</span><span>from $450</span></li>
                     <li><span>400&#9733;</span><span>from $500</span></li>
                     <li><span>500&#9733;</span><span>from $650</span></li>
                     <li><span>650&#9733;</span><span>from $750</span></li>
-                    <li><span>850&#9733;</span><span>from $950</span></li>
+                    <li><span>750&#9733;</span><span>from $850</span></li>
+                    <li><span>860&#9733;</span><span>from $950</span></li>
                     <li><span>1,100&#9733;</span><span>from $1,300</span></li>
                     <li><span>1,500&#9733;</span><span>from $1,650</span></li>
                     <li><span>2,200&#9733;</span><span>from $2,600</span></li>
@@ -930,13 +957,14 @@
                   </ul>
                 </div>
                 <div class="price-col">
-                  <h4>Tesla / EV</h4>
+                  <h4>Electric / hybrid</h4>
                   <ul class="price-list">
                     <li><span>300&#9733;</span><span>from $600</span></li>
                     <li><span>400&#9733;</span><span>from $700</span></li>
                     <li><span>500&#9733;</span><span>from $800</span></li>
                     <li><span>650&#9733;</span><span>from $950</span></li>
-                    <li><span>850&#9733;</span><span>from $1,300</span></li>
+                    <li><span>750&#9733;</span><span>from $1,100</span></li>
+                    <li><span>860&#9733;</span><span>from $1,300</span></li>
                     <li><span>1,100&#9733;</span><span>from $1,500</span></li>
                     <li><span>1,500&#9733;</span><span>from $2,000</span></li>
                     <li><span>2,200&#9733;</span><span>from $2,800</span></li>
@@ -949,28 +977,30 @@
               </div>
               <p class="price-card__note">
                 Under 500&#9733; doesn&rsquo;t include the twinkle effect. Recommended: coupes 300&ndash;500&#9733; &middot;
-                sedans 650&ndash;850&#9733; &middot; SUVs/trucks 850&#9733;+.
+                sedans 650&ndash;750&#9733; &middot; SUVs/trucks 860&#9733;+.
               </p>
             </article>
 
             <article class="price-card">
               <div class="price-card__head"><h3>Add-ons</h3></div>
               <ul class="price-list">
-                <li><span>Shooting stars</span><span>from $200</span></li>
-                <li><span>Color shooting stars</span><span>from $250</span></li>
-                <li><span>Sunroof stars</span><span>from $200</span></li>
+                <li><span>Shooting stars</span><span>from $300</span></li>
+                <li><span>Color shooting stars</span><span>from $350</span></li>
+                <li><span>Sunroof stars</span><span>from $250</span></li>
+                <li><span>Dual starlight motor (dual color)</span><span>from $250</span></li>
+                <li><span>Sky LEDs &middot; electric / hybrid</span><span>from $450</span></li>
               </ul>
             </article>
 
             <article class="price-card">
               <div class="price-card__head"><h3>Ambient lighting</h3><span class="price-card__tag">installed</span></div>
               <ul class="price-list">
-                <li><span>Basic</span><span>from $650</span></li>
-                <li><span>Premium</span><span>from $750</span></li>
-                <li><span>Premium Plus</span><span>from $850</span></li>
-                <li><span>Center console LEDs</span><span>+$200</span></li>
+                <li><span>Basic</span><span>from $750</span></li>
+                <li><span>Premium</span><span>from $850</span></li>
+                <li><span>Premium Plus</span><span>from $1,150</span></li>
+                <li><span>Center console LEDs</span><span>+$250</span></li>
               </ul>
-              <p class="price-card__note">Tesla / EV: Basic $700 &middot; Premium $850 &middot; Premium Plus $1,000.</p>
+              <p class="price-card__note">Electric / hybrid: Basic $850 &middot; Premium $1,150 &middot; Premium Plus $1,300 &middot; center console LEDs +$200.</p>
             </article>
 
             <article class="price-card price-card--wide">
@@ -983,6 +1013,7 @@
                 <li><span>Sun visors</span><span>from $300</span></li>
                 <li><span>Pillars</span><span>from $450</span></li>
               </ul>
+              <p class="price-card__note">Electric / hybrid: Alcantara SUV $850 &middot; sun visors $350.</p>
             </article>
           </div>
 
@@ -1271,7 +1302,8 @@
           </div>
 
           <!-- Sergio-confirmed take-home prices, 2026-07-16. The take-home starlight
-               line genuinely uses 750★ and 860★; installed service keeps its 850★ tier. -->
+               line uses 750★ and 860★ — and since Sergio's 2026-12-03 price list so does
+               the installed service (the old installed 850★ tier is now 860★). -->
           <div class="kits">
             <article class="kit kit--takehome">
               <div class="kit__visual kit__visual--fiber" aria-hidden="true">
@@ -1518,7 +1550,7 @@
               <div class="policy__body">
                 <ul>
                   <li>Starlight under 650&#9733; &mdash; <strong>1&ndash;2 days</strong></li>
-                  <li>Starlight 850&#9733; and up &mdash; <strong>3&ndash;5 days</strong></li>
+                  <li>Starlight 860&#9733; and up &mdash; <strong>3&ndash;5 days</strong></li>
                   <li>Ambient lighting installs &mdash; <strong>1&ndash;2 days</strong></li>
                 </ul>
               </div>
@@ -1529,6 +1561,7 @@
               <div class="policy__body">
                 <ul>
                   <li>A <strong>non-refundable $150 deposit</strong> secures your appointment and is applied toward your total. Your appointment isn&rsquo;t confirmed until the deposit is received.</li>
+                  <li><strong>Payments:</strong> Zelle, Apple Cash, or cash.</li>
                   <li><strong>Rescheduling:</strong> with at least 48 hours&rsquo; notice, your deposit transfers to the new date. Less than 48 hours&rsquo; notice may forfeit it.</li>
                   <li><strong>Cancellations:</strong> all deposits are non-refundable; cancelling forfeits the deposit.</li>
                   <li><strong>No-shows:</strong> missing your appointment without notice forfeits the deposit, and a new $150 deposit is required to rebook.</li>
